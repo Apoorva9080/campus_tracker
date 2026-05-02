@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complaint Summary</title>
+  <style>
+
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #5c8ecb, #e5e7eb);
+  height: 100vh;	
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+/* Container */
+.container {
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  width: 600px;	
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Back Button */
+.back-btn {
+  position: absolute;
+  top: 200px;
+  left: 480px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+}		
+
+
+
+
+
+/* Cards */
+.cards {
+  display: flex;
+  justify-content: space-between;
+  margin: 30px 0;
+}
+
+.card {
+  width: 30%;
+  padding: 20px;
+  border-radius: 10px;
+  color: white;
+}
+
+.blue {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.orange {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+}
+
+
+
+.green {
+  background: linear-gradient(135deg, #34d399, #059669);
+}
+
+.raise-btn {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.raise-btn:hover {
+  opacity: 0.9;
+}
+
+  </style>
+</head>
+
+
+	
+<body>
+  <!-- Back Arrow -->
+  <div class="back-btn" onclick="goBack()">←</div>
+ //Tital, pending, completed complaint boxes
+  <div class="container">
+    <h2> Complaint Summary</h2>
+    <div class="cards">
+      <div class="card blue">
+        <p>Total Complaints</p>	
+        <h1 id="totalCount"></h1>
+      </div>
+
+      <div class="card orange">
+        <p>Pending Complaints</p>
+        <h1 id="pendingCount"></h1>
+      </div>
+
+      <div class="card green">
+        <p>Completed Complaints</p>
+        <h1 id="completedCount"></h1>
+      </div>
+    </div>
+
+  
+  <button class="raise-btn" onclick="raiseComplaint()">
+      Raise Complaint
+    </button>	
+</div>
+  <script>
+
+//  LOAD DATA FROM LOCALSTORAGE
+function loadSummary() {
+    let complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+    let total = complaints.length;
+    let pending = 0;
+    let completed = 0;
+    complaints.forEach(c => {
+        if (c.status === "pending") pending 
+   else if (c.status === "done") completed++;
+    });
+
+    //UPDATE UI
+    document.getElementById("totalCount").innerText = total;
+    document.getElementById("pendingCount").innerText = pending;
+    document.getElementById("completedCount").innerText = completed;
+}
+
+
+// RAISE COMPLAINT PAGE
+function raiseComplaint() {
+    window.location.href = "raise.html";
+}
+
+//BACK BUTTON
+function goBack() {
+    window.location.href = "student.html";
+}
+
+//INITIAL LOAD
+loadSummary();
+</script>
+</body>
+</html>

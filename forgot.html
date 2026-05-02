@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot Password</title>
+  
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+
+
+
+body {
+  height: 100vh;
+  display: flex;	
+ justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.container {
+  width: 100%;
+  padding: 20px;
+}
+
+.form-box {
+  background: white;
+  padding: 30px;
+  max-width: 400px;
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}	
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #4facfe;
+
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+#message {
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Responsive */
+@media(max-width:500px){
+  .form-box {
+    padding: 20px;
+  }
+}
+
+  </style>
+</head>
+
+
+
+
+
+<body>
+<div class="container">
+  <div class="form-box">
+    <h2>Reset Password</h2>
+
+    <form id="forgotForm">
+
+      <div class="input-group">
+        <label>New Password</label>	
+      
+  <input type="password" id="newPassword" required>
+      </div>
+
+      <div class="input-group">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" required>
+      </div>
+
+      <button type="submit">Set Password</button>
+
+      <p id="message"></p>
+
+    </form>
+ 
+ </div>
+</div>
+
+<script>
+  document.getElementById("forgotForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const newPassword = document.getElementById("newPassword").value.trim();
+  const confirmPassword = document.getElementById("confirmPassword").value.trim();
+    const message = document.getElementById("message");
+
+    // Password validation
+    const passwordPattern = /^(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8,}$/;
+
+    // Check empty
+    if (newPassword === "" || confirmPassword === "") {
+        message.style.color = "red";
+        message.textContent = "Please fill all fields!";
+        return;
+    }
+
+    // password validation alert
+    if (!passwordPattern.test(newPassword)) {
+        message.style.color = "red";
+
+        message.textContent = "Password must be at least 8 characters long and include a number & symbol!";
+        return;
+    }
+
+ // Check password match
+    if (newPassword !== confirmPassword) {
+        message.style.color = "red";
+        message.textContent = "Passwords do not match!";
+        return;
+    }
+
+    // Get existing userId from localStorage
+    const userId = localStorage.getItem("userId");
+
+    if (!userId) {
+        message.style.color = "red";
+        message.textContent = "No user found! Please login again.";
+        return;
+    }
+
+
+
+
+    // Update password
+    localStorage.setItem("password", newPassword);
+
+    message.style.color = "green";
+    message.textContent = "Password updated successfully!";
+	
+// Redirect back to login page
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1000);
+});
+</script>
+
+</body>
+</html>
